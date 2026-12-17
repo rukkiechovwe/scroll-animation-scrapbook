@@ -1,6 +1,8 @@
-# Scroll Animation Scrapbook
+<img src="public/logo.svg" alt="" width="80" />
 
-A growing collection of small scroll animation experiments, built with
+# Scrapbook
+
+A scrapbook of small scroll animation experiments, built with
 [GSAP](https://gsap.com), ScrollTrigger and [Lenis](https://lenis.darkroom.engineering).
 Each animation has its own page, and the home page lays them out like a
 scrapbook, with a small looping preview of each one.

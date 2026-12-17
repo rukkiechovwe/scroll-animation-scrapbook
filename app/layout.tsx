@@ -27,7 +27,7 @@ const hand = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Scroll Animation Scrapbook",
+  title: "Scrapbook",
   description:
     "A scrapbook of GSAP, ScrollTrigger and Lenis experiments.",
 };

@@ -92,6 +92,11 @@ export default function Home() {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
+        <div className={styles.brand}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.svg" alt="" width={44} height={44} />
+          <span>scrapbook</span>
+        </div>
         <p className={styles.kicker}>a collection of scroll experiments</p>
         <h1 className={styles.heading}>
           Scroll <em>animation</em> scrapbook

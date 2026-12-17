@@ -15,8 +15,8 @@ const CONFIG = {
 
 export default function ImageTunnel() {
   const spotlightRef = useRef<HTMLDivElement>(null);
-  const bgRef = useRef(null);
-  const percentRef = useRef(null);
+  const bgRef = useRef<HTMLDivElement>(null);
+  const percentRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const totalLayerCount = CONFIG.totalImages; // no looping, one image per layer
@@ -31,7 +31,13 @@ export default function ImageTunnel() {
     tunnelEl.classList.add(styles.tunnel);
     spotlightEl?.appendChild(tunnelEl);
 
-    const layerData = [];
+    type Layer = {
+      el: HTMLDivElement;
+      baseZ: number;
+      imageNumber: number;
+      currentOverlay: number;
+    };
+    const layerData: Layer[] = [];
 
     for (let i = 0; i < totalLayerCount; i++) {
       const layerEl = document.createElement("div");
@@ -69,10 +75,10 @@ export default function ImageTunnel() {
 
     let targetScroll = initialScroll;
     let currentScroll = initialScroll;
-    let currentBgImage = null;
+    let currentBgImage: number | null = null;
     let isFading = false;
 
-    const handleWheel = (e) => {
+    const handleWheel = (e: WheelEvent) => {
       targetScroll = Math.max(
         initialScroll,
         Math.min(maxScroll, targetScroll + e.deltaY * CONFIG.scrollSpeed),
@@ -82,7 +88,7 @@ export default function ImageTunnel() {
     window.addEventListener("wheel", handleWheel);
 
     // Overlay only on images not yet fully visible (further away / smaller)
-    function calculateOverlay(z) {
+    function calculateOverlay(z: number) {
       if (z > exitPoint) return 1; // past camera — hide
       if (z >= 0) return 0; // at or near camera — fully visible, no overlay
       if (z > -visibleDepth) {
@@ -107,7 +113,7 @@ export default function ImageTunnel() {
     const tickerCallback = () => {
       currentScroll += (targetScroll - currentScroll) * CONFIG.lerp;
 
-      let mostVisibleLayer = null;
+      let mostVisibleLayer = null as Layer | null;
       let lowestOverlay = 1;
 
       layerData.forEach((layer) => {
