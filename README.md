@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Scroll Animation Scrapbook
 
-## Getting Started
+A growing collection of small scroll animation experiments, built with
+[GSAP](https://gsap.com), ScrollTrigger and [Lenis](https://lenis.darkroom.engineering).
+Each animation has its own page, and the home page lays them out like a
+scrapbook, with a small looping preview of each one.
 
-First, run the development server:
+## The animations
+
+| # | Animation | Route | What happens | Techniques |
+|---|-----------|-------|--------------|------------|
+| 01 | Line draw | `/line-draw` | An SVG line draws itself as you scroll down the page. | ScrollTrigger, SVG `stroke-dashoffset`, scrub |
+| 02 | Window seat | `/window-seat` | The hero is pinned while an airplane window zooms toward you, clouds drift past, and then the text slides up. | pin, scale, parallax |
+| 03 | Stacked cards | `/stacked-cards` | Each section swings upright from a tilt and pins in place, so the next one stacks on top. | pin, rotation, `pinSpacing: false` |
+| 04 | Image tunnel | `/image-tunnel` | A 3D tunnel of photos you scroll through, with a blurred copy of the nearest photo behind it. | 3D perspective, `gsap.ticker`, lerp |
+
+> The image tunnel moves with the mouse wheel and trackpad, so it doesn't
+> respond to touch scrolling yet.
+
+## Running it locally
+
+You need Node.js 20 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Adding a new animation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a page at `app/<animation-name>/page.tsx`.
+2. Add an entry with the same `slug` to `shared/entries.ts`.
 
-## Learn More
+The home page card and the nav bar on each animation page both read from
+that list, so nothing else needs to change. For a looping preview on the
+card, add a case for the slug in `Preview` in `app/page.tsx` and its
+keyframes in `app/scrapbook.module.css`. Without one, the card shows an
+empty dark box.
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/
+  page.tsx               scrapbook home page
+  scrapbook.module.css   home page styles and preview animations
+  layout.tsx             fonts, smooth scrolling and the nav bar
+  line-draw/             one folder per animation
+  window-seat/
+  stacked-cards/
+  image-tunnel/
+shared/
+  entries.ts             list of animations (titles, notes, techniques)
+  ScrapbookNav.tsx       back, previous and next nav on each animation page
+  smoothscroll.tsx       Lenis smooth scrolling linked to ScrollTrigger
+public/images/           images used by the animations
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Built with
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Next.js](https://nextjs.org) (App Router) and React
+- [GSAP](https://gsap.com) and ScrollTrigger
+- [Lenis](https://lenis.darkroom.engineering) for smooth scrolling
+- [Tailwind CSS](https://tailwindcss.com)
